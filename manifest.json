@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Zen Video Enhancer",
+  "version": "1.0.0",
+  "description": "Real-time WebGPU-accelerated video upscaling and enhancement with Lanczos3 resampling, deblocking, and adaptive sharpening.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-video-enhancer@zen-browser.app",
+      "strict_min_version": "113.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "utils/settings.js",
+        "utils/video-utils.js",
+        "gpu/webgpu-pipeline.js",
+        "gpu/webgl-fallback.js",
+        "content/canvas-overlay.js",
+        "content/frame-processor.js",
+        "content/video-detector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg",
+      "48": "icons/icon-48.svg",
+      "128": "icons/icon-128.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "32": "icons/icon-32.svg",
+    "48": "icons/icon-48.svg",
+    "128": "icons/icon-128.svg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["shaders/*.wgsl"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <img src="../icons/icon-32.svg" alt="" width="24" height="24">
+        <span class="title">Zen Video Enhancer</span>
+      </div>
+      <label class="toggle-switch" title="Enable / Disable">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="status-banner status-inactive">
+      <span id="statusText">Scanning for videos…</span>
+    </div>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="control-row">
+        <label for="scaleFactor">Scale</label>
+        <select id="scaleFactor">
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <label for="qualityPreset">Quality</label>
+        <select id="qualityPreset">
+          <option value="performance">Performance</option>
+          <option value="balanced">Balanced</option>
+          <option value="quality">Quality</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <label for="sharpenSlider">Sharpen</label>
+        <input type="range" id="sharpenSlider" min="0" max="200" value="60" step="5">
+        <span id="sharpenValue" class="range-value">0.60</span>
+      </div>
+
+      <div class="control-row">
+        <label for="deblockSlider">Deblock</label>
+        <input type="range" id="deblockSlider" min="0" max="100" value="50" step="5">
+        <span id="deblockValue" class="range-value">0.50</span>
+      </div>
+    </section>
+
+    <!-- Performance Stats -->
+    <section id="statsSection" class="stats-section hidden">
+      <h3>Performance</h3>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">FPS</span>
+          <span id="statFps" class="stat-value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Source</span>
+          <span id="statSrc" class="stat-value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Output</span>
+          <span id="statDst" class="stat-value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Backend</span>
+          <span id="statBackend" class="stat-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Per-site rule -->
+    <section class="site-section">
+      <div class="control-row">
+        <label id="siteLabel" class="site-label">This site</label>
+        <button id="siteToggle" class="btn-small" title="Toggle enhancement for this site">
+          Enabled
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a id="optionsLink" href="#">Settings</a>
+      <span class="version" id="versionLabel">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

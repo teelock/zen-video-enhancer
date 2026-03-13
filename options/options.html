@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zen Video Enhancer – Settings</title>
+  <style>
+    :root {
+      --bg: #1e1e2e;
+      --surface: #282840;
+      --text: #cdd6f4;
+      --text-dim: #7f849c;
+      --accent: #6c5ce7;
+      --accent-hover: #7c6df7;
+      --green: #00b894;
+      --red: #e74c3c;
+      --border: #45475a;
+      --radius: 8px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .subtitle { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .field { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+    .field + .field { border-top: 1px solid var(--border); }
+    .field label { font-size: 13px; min-width: 140px; }
+    .field select, .field input[type="number"] {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 4px; padding: 6px 10px; font-size: 13px; width: 140px;
+    }
+    .field input[type="range"] { flex: 1; margin: 0 8px; accent-color: var(--accent); }
+    .range-val { font-size: 12px; color: var(--text-dim); min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .field input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
+
+    .site-list { list-style: none; }
+    .site-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 0;
+    }
+    .site-list li + li { border-top: 1px solid var(--border); }
+    .site-list .site-name { font-size: 13px; }
+    .site-list .site-info { font-size: 11px; color: var(--text-dim); }
+    .btn-remove {
+      background: none; border: none; color: var(--red); cursor: pointer;
+      font-size: 12px; padding: 4px 8px;
+    }
+    .btn-remove:hover { text-decoration: underline; }
+
+    .empty { font-size: 12px; color: var(--text-dim); font-style: italic; }
+
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn {
+      padding: 8px 16px; border: none; border-radius: var(--radius);
+      font-size: 13px; cursor: pointer; transition: background 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--red); color: white; }
+    .btn-danger:hover { background: #c0392b; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #1e1e2e; padding: 8px 18px;
+      border-radius: 20px; font-size: 13px; font-weight: 600;
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Zen Video Enhancer</h1>
+  <p class="subtitle">Configure video enhancement settings</p>
+
+  <!-- General -->
+  <div class="card">
+    <h2>General</h2>
+    <div class="field">
+      <label for="optEnabled">Enable enhancement</label>
+      <input type="checkbox" id="optEnabled" checked>
+    </div>
+    <div class="field">
+      <label for="optShowStats">Show performance stats</label>
+      <input type="checkbox" id="optShowStats">
+    </div>
+  </div>
+
+  <!-- Enhancement -->
+  <div class="card">
+    <h2>Enhancement</h2>
+    <div class="field">
+      <label for="optScale">Scale factor</label>
+      <select id="optScale">
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="optPreset">Quality preset</label>
+      <select id="optPreset">
+        <option value="performance">Performance</option>
+        <option value="balanced">Balanced</option>
+        <option value="quality">Quality</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Sharpen strength</label>
+      <input type="range" id="optSharpen" min="0" max="200" step="5" value="60">
+      <span class="range-val" id="optSharpenVal">0.60</span>
+    </div>
+    <div class="field">
+      <label>Deblock strength</label>
+      <input type="range" id="optDeblock" min="0" max="100" step="5" value="50">
+      <span class="range-val" id="optDeblockVal">0.50</span>
+    </div>
+  </div>
+
+  <!-- Per-Site Rules -->
+  <div class="card">
+    <h2>Per-Site Rules</h2>
+    <ul id="siteRulesList" class="site-list">
+      <li class="empty" id="noRules">No per-site rules configured.</li>
+    </ul>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn btn-primary" id="btnSave">Save Settings</button>
+    <button class="btn btn-danger" id="btnReset">Reset to Defaults</button>
+  </div>
+
+  <div class="toast" id="toast">Settings saved</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
